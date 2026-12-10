@@ -127,7 +127,7 @@ Nothing is added until the person confirms. Agents may search the catalog and pr
 - Every `requires`, profile app, and profile skill resolves.
 - No file contains a key, token, private key, Vault reference, or local path.
 - A pull request only touches `skills/<author>/` and `profiles/<author>/`, unless the author is a maintainer. Apps and providers change through maintainers.
-- Such a pull request merges itself when the checks pass (`.github/workflows/automerge.yml`). The checks are always main's own: the pull request's files are laid over main as data (`scripts/pr-gate.mjs`) and never run. Anything outside those two folders, more than 25 files, a file over 100 KB, or a link instead of a plain file waits for a maintainer.
+- Such a pull request merges itself when the checks pass (`.github/workflows/automerge.yml`, after the checks and every 10 minutes). The checks are always main's own: the sweeper reads the pull request's files through the GitHub API, lays them over main as data (`scripts/automerge.mjs`) and never runs them. Anything outside those two folders, more than 25 files, a file over 100 KB, or a link instead of a plain file waits for a maintainer.
 
 ## Versioning
 
