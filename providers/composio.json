@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "composio",
+  "name": "Composio",
+  "kind": "hub",
+  "homepage": "https://composio.dev",
+  "summary": "Work apps with hosted sign-in. Each person brings their own Composio key.",
+  "access": { "auth": "user-key", "keyLabel": "Composio API key" },
+  "billing": "provider-bills-user",
+  "loopSuppliesCredentials": false,
+  "loop": { "hubProvider": "composio", "url": "https://connect.composio.dev/mcp" }
+}

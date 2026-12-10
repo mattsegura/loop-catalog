@@ -1,0 +1,12 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "treg",
+  "name": "treg",
+  "kind": "hub",
+  "homepage": "https://treg.to",
+  "summary": "Live APIs for social, SEO and media, paid per call. Each person brings their own treg key.",
+  "access": { "auth": "user-key", "keyLabel": "treg API key" },
+  "billing": "provider-bills-user",
+  "loopSuppliesCredentials": false,
+  "loop": { "hubProvider": "treg", "url": "https://treg.to" }
+}

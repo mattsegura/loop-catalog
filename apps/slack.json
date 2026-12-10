@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "slack",
+  "name": "Slack",
+  "summary": "Read channels, post and reply.",
+  "shelf": "chat-and-messages",
+  "maker": "Slack",
+  "keywords": [
+    "chat",
+    "channel",
+    "message",
+    "team"
+  ],
+  "capabilities": [
+    "chat.post",
+    "chat.read"
+  ],
+  "ways": [
+    {
+      "provider": "composio",
+      "app": "slack"
+    }
+  ],
+  "logo": "logos/slack.svg"
+}

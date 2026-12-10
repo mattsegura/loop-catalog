@@ -1,0 +1,18 @@
+{
+  "name": "loop-catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public list of apps, skills and profiles any Loop (or any agent) can add.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/validate.mjs && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "yaml": "^2.6.1"
+  }
+}

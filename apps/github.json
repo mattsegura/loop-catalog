@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "github",
+  "name": "GitHub",
+  "summary": "Repositories, pull requests, issues, and code search.",
+  "shelf": "code-and-deploys",
+  "maker": "GitHub",
+  "keywords": [
+    "repo",
+    "repository",
+    "code",
+    "pull request",
+    "issue",
+    "commit",
+    "git",
+    "branch"
+  ],
+  "capabilities": [
+    "code.repos",
+    "issues"
+  ],
+  "logo": "logos/github.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://api.githubcopilot.com/mcp/"
+      },
+      "auth": "oauth"
+    },
+    {
+      "provider": "composio",
+      "app": "github"
+    }
+  ]
+}

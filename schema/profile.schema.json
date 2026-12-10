@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://useloop.sh/catalog/schema/profile.schema.json",
+  "title": "Catalog profile",
+  "description": "A setup: apps and skills that work together, added in one go. It names catalog ids only and carries no accounts or keys.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "owner", "name", "summary", "shelf", "apps", "skills"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "owner": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Folder under profiles/. 'loop' for Loop-made; otherwise the GitHub username, lowercased." },
+    "name": { "type": "string", "maxLength": 60 },
+    "summary": { "type": "string", "maxLength": 200 },
+    "shelf": { "type": "string" },
+    "apps": { "type": "array", "items": { "type": "string" }, "maxItems": 15, "uniqueItems": true },
+    "skills": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9-]+$" }, "maxItems": 20, "uniqueItems": true },
+    "instructions": { "type": "string", "maxLength": 4000 },
+    "approvals": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "writes": { "enum": ["ask", "allow"] }, "destructive": { "enum": ["ask", "allow"] } }
+    }
+  }
+}

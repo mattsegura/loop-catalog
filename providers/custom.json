@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "custom",
+  "name": "Your own server",
+  "kind": "custom",
+  "summary": "Any MCP server address the person runs or trusts.",
+  "access": { "auth": "varies" },
+  "billing": "varies",
+  "loopSuppliesCredentials": false
+}

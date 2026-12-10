@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "google-calendar",
+  "name": "Google Calendar",
+  "summary": "List, create and manage calendar events.",
+  "shelf": "email-and-calendar",
+  "maker": "Google",
+  "keywords": [
+    "calendar",
+    "meeting",
+    "event",
+    "schedule"
+  ],
+  "capabilities": [
+    "calendar"
+  ],
+  "ways": [
+    {
+      "provider": "composio",
+      "app": "googlecalendar"
+    }
+  ],
+  "logo": "logos/googlecalendar.svg"
+}

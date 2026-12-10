@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema/shelves.schema.json",
+  "shelves": [
+    { "id": "email-and-calendar", "name": "Email and calendar" },
+    { "id": "chat-and-messages", "name": "Chat and messages" },
+    { "id": "docs-and-notes", "name": "Docs and notes" },
+    { "id": "code-and-deploys", "name": "Code and deploys" },
+    { "id": "payments", "name": "Payments" },
+    { "id": "sales-and-crm", "name": "Sales and CRM" },
+    { "id": "social-and-content", "name": "Social and content" },
+    { "id": "search-and-seo", "name": "Search and SEO" },
+    { "id": "images-video-voice", "name": "Images, video, voice" },
+    { "id": "data-and-databases", "name": "Data and databases" },
+    { "id": "memory", "name": "Memory" },
+    { "id": "writing-and-research", "name": "Writing and research" }
+  ]
+}

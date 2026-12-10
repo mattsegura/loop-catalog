@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "linear",
+  "name": "Linear",
+  "summary": "Issues, projects, cycles, and team workflows.",
+  "shelf": "code-and-deploys",
+  "maker": "Linear",
+  "keywords": [
+    "issue",
+    "ticket",
+    "bug",
+    "tracker",
+    "sprint",
+    "roadmap",
+    "backlog"
+  ],
+  "capabilities": [
+    "issues"
+  ],
+  "logo": "logos/linear.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.linear.app/mcp"
+      },
+      "auth": "oauth"
+    },
+    {
+      "provider": "composio",
+      "app": "linear"
+    }
+  ]
+}

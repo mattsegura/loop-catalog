@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "x",
+  "name": "X",
+  "summary": "Search posts, timelines, threads and profiles.",
+  "shelf": "social-and-content",
+  "maker": "X",
+  "keywords": [
+    "twitter",
+    "tweet",
+    "post",
+    "thread"
+  ],
+  "capabilities": [
+    "social.read"
+  ],
+  "ways": [
+    {
+      "provider": "treg",
+      "app": "x"
+    }
+  ],
+  "logo": "logos/x.svg"
+}

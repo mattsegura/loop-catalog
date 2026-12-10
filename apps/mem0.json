@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "mem0",
+  "name": "Mem0",
+  "summary": "Memory layer for agents: add, search and list memories. One memory for each account.",
+  "shelf": "memory",
+  "maker": "Mem0",
+  "keywords": [
+    "memory",
+    "remember",
+    "recall",
+    "memories",
+    "long-term"
+  ],
+  "capabilities": [
+    "memory"
+  ],
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.mem0.ai/mcp/"
+      },
+      "auth": "oauth"
+    }
+  ]
+}

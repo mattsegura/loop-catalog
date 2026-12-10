@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "hubspot",
+  "name": "HubSpot",
+  "summary": "Contacts, deals and pipelines.",
+  "shelf": "sales-and-crm",
+  "maker": "HubSpot",
+  "keywords": [
+    "crm",
+    "contact",
+    "deal",
+    "pipeline",
+    "lead"
+  ],
+  "capabilities": [
+    "crm"
+  ],
+  "ways": [
+    {
+      "provider": "composio",
+      "app": "hubspot"
+    }
+  ],
+  "logo": "logos/hubspot.svg"
+}

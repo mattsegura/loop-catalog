@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://useloop.sh/catalog/schema/app.schema.json",
+  "title": "Catalog app",
+  "description": "One app, listed once, with every way to reach it. Ways are in order of preference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "summary", "shelf", "capabilities", "ways"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "name": { "type": "string", "maxLength": 60 },
+    "summary": { "type": "string", "maxLength": 200 },
+    "shelf": { "type": "string" },
+    "maker": { "type": "string", "maxLength": 60 },
+    "logo": { "type": "string", "pattern": "^(logos/[a-z0-9-]+\\.(svg|png)|https://.+)$" },
+    "keywords": { "type": "array", "items": { "type": "string", "maxLength": 40 }, "maxItems": 20, "uniqueItems": true },
+    "capabilities": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]+(\\.[a-z]+)*$" },
+      "description": "Generic jobs this app can do (email.send, social.post). Skills can ask for a capability instead of a named app."
+    },
+    "ways": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/way" } }
+  },
+  "$defs": {
+    "way": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider"],
+      "properties": {
+        "provider": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "app": { "type": "string", "pattern": "^[a-z0-9._-]{1,64}$", "description": "The app's id inside a hub provider." },
+        "remote": {
+          "type": "object",
+          "description": "Same shape as a remotes[] entry in an MCP Registry server.json.",
+          "additionalProperties": false,
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "enum": ["streamable-http", "sse"] },
+            "url": { "type": "string", "pattern": "^https://" }
+          }
+        },
+        "registryName": { "type": "string", "description": "The server's name in the MCP Registry (io.github.owner/server), when it is listed there." },
+        "auth": { "enum": ["oauth", "key", "none"] },
+        "note": { "type": "string", "maxLength": 120 }
+      }
+    }
+  }
+}

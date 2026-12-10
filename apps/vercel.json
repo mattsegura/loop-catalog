@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "vercel",
+  "name": "Vercel",
+  "summary": "Deployments, projects, domains, and runtime logs.",
+  "shelf": "code-and-deploys",
+  "maker": "Vercel",
+  "keywords": [
+    "deploy",
+    "deployment",
+    "hosting",
+    "domain",
+    "website",
+    "preview",
+    "build"
+  ],
+  "capabilities": [
+    "deploys"
+  ],
+  "logo": "logos/vercel.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.vercel.com"
+      },
+      "auth": "oauth"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "supabase",
+  "name": "Supabase",
+  "summary": "Postgres databases, edge functions, and project logs.",
+  "shelf": "data-and-databases",
+  "maker": "Supabase",
+  "keywords": [
+    "postgres",
+    "database",
+    "sql",
+    "table",
+    "edge function",
+    "auth",
+    "storage"
+  ],
+  "capabilities": [
+    "database.sql"
+  ],
+  "logo": "logos/supabase.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.supabase.com/mcp"
+      },
+      "auth": "oauth"
+    }
+  ]
+}

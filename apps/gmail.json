@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "gmail",
+  "name": "Gmail",
+  "summary": "Read, search, draft and send email.",
+  "shelf": "email-and-calendar",
+  "maker": "Google",
+  "keywords": [
+    "email",
+    "inbox",
+    "mail",
+    "draft",
+    "send"
+  ],
+  "capabilities": [
+    "email.read",
+    "email.send"
+  ],
+  "ways": [
+    {
+      "provider": "composio",
+      "app": "gmail"
+    }
+  ],
+  "logo": "logos/gmail.svg"
+}

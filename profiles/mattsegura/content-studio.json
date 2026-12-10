@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/profile.schema.json",
+  "id": "content-studio",
+  "owner": "mattsegura",
+  "name": "Content studio",
+  "summary": "Find trending posts, write hooks, make carousels, post them when you say so.",
+  "shelf": "social-and-content",
+  "apps": ["instagram", "tiktok", "youtube"],
+  "skills": ["mattsegura/carousel-post", "loop/source-check"],
+  "approvals": { "writes": "ask", "destructive": "ask" }
+}

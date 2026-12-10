@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "stripe",
+  "name": "Stripe",
+  "summary": "Customers, invoices, subscriptions, and payments.",
+  "shelf": "payments",
+  "maker": "Stripe",
+  "keywords": [
+    "payment",
+    "invoice",
+    "subscription",
+    "customer",
+    "billing",
+    "charge",
+    "refund"
+  ],
+  "capabilities": [
+    "payments"
+  ],
+  "logo": "logos/stripe.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.stripe.com"
+      },
+      "auth": "oauth"
+    },
+    {
+      "provider": "composio",
+      "app": "stripe"
+    }
+  ]
+}

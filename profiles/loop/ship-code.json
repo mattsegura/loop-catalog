@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/profile.schema.json",
+  "id": "ship-code",
+  "owner": "loop",
+  "name": "Ship code",
+  "summary": "Turn errors into issues, open the fix, write release notes.",
+  "shelf": "code-and-deploys",
+  "apps": ["github", "linear", "sentry", "vercel"],
+  "skills": ["loop/release-notes", "loop/source-check"],
+  "approvals": { "writes": "ask", "destructive": "ask" }
+}

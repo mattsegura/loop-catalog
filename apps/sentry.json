@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "sentry",
+  "name": "Sentry",
+  "summary": "Error tracking, releases, and performance issues.",
+  "shelf": "code-and-deploys",
+  "maker": "Sentry",
+  "keywords": [
+    "error",
+    "crash",
+    "exception",
+    "bug",
+    "performance",
+    "monitoring",
+    "alert"
+  ],
+  "capabilities": [
+    "errors"
+  ],
+  "logo": "logos/sentry.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.sentry.dev/mcp"
+      },
+      "auth": "oauth"
+    }
+  ]
+}

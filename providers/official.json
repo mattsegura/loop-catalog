@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/provider.schema.json",
+  "id": "official",
+  "name": "Official servers",
+  "kind": "official",
+  "summary": "MCP servers run by the app maker. You sign in to the app itself.",
+  "access": { "auth": "app-sign-in" },
+  "billing": "app-bills-user",
+  "loopSuppliesCredentials": false
+}

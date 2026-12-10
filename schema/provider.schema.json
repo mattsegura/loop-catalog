@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://useloop.sh/catalog/schema/provider.schema.json",
+  "title": "Catalog provider",
+  "description": "A place apps come from. Providers never ship credentials: each person signs in or brings their own key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "summary", "access", "billing", "loopSuppliesCredentials"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "name": { "type": "string", "maxLength": 60 },
+    "kind": { "enum": ["official", "hub", "custom"], "description": "official = run by the app maker; hub = one account, many apps; custom = any address the person supplies." },
+    "homepage": { "type": "string", "pattern": "^https://" },
+    "summary": { "type": "string", "maxLength": 200 },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["auth"],
+      "properties": {
+        "auth": { "enum": ["app-sign-in", "user-key", "none", "varies"] },
+        "keyLabel": { "type": "string", "maxLength": 60 }
+      }
+    },
+    "billing": { "enum": ["free", "app-bills-user", "provider-bills-user", "varies"] },
+    "loopSuppliesCredentials": { "const": false, "description": "Always false. The catalog lists providers; it never pays for them or lends a key." },
+    "loop": {
+      "type": "object",
+      "description": "How a Loop connects to this provider. Other clients can ignore it.",
+      "additionalProperties": false,
+      "properties": {
+        "hubProvider": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    }
+  }
+}

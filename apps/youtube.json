@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "youtube",
+  "name": "YouTube",
+  "summary": "Transcripts, channel stats and video details.",
+  "shelf": "social-and-content",
+  "maker": "Google",
+  "keywords": [
+    "youtube",
+    "video",
+    "transcript",
+    "channel"
+  ],
+  "capabilities": [
+    "social.read"
+  ],
+  "ways": [
+    {
+      "provider": "treg",
+      "app": "youtube"
+    }
+  ],
+  "logo": "logos/youtube.svg"
+}

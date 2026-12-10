@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "tiktok",
+  "name": "TikTok",
+  "summary": "Videos, creator profiles and trend data.",
+  "shelf": "social-and-content",
+  "maker": "TikTok",
+  "keywords": [
+    "tiktok",
+    "trend",
+    "video",
+    "creator"
+  ],
+  "capabilities": [
+    "social.read"
+  ],
+  "ways": [
+    {
+      "provider": "treg",
+      "app": "tiktok"
+    }
+  ],
+  "logo": "logos/tiktok.svg"
+}

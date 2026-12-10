@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "instagram",
+  "name": "Instagram",
+  "summary": "Read profiles, posts and reels. Posting needs the Composio way.",
+  "shelf": "social-and-content",
+  "maker": "Meta",
+  "keywords": [
+    "instagram",
+    "reels",
+    "post",
+    "carousel"
+  ],
+  "capabilities": [
+    "social.read",
+    "social.post"
+  ],
+  "ways": [
+    {
+      "provider": "composio",
+      "app": "instagram",
+      "note": "Can post."
+    },
+    {
+      "provider": "treg",
+      "app": "instagram",
+      "note": "Read only."
+    }
+  ],
+  "logo": "logos/instagram.svg"
+}

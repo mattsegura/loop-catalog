@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "summary": "Workers, KV, D1, R2, and DNS management.",
+  "shelf": "code-and-deploys",
+  "maker": "Cloudflare",
+  "keywords": [
+    "dns",
+    "worker",
+    "cdn",
+    "domain",
+    "kv",
+    "bucket",
+    "firewall"
+  ],
+  "capabilities": [
+    "deploys",
+    "dns"
+  ],
+  "logo": "logos/cloudflare.svg",
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.cloudflare.com/mcp"
+      },
+      "auth": "oauth"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/app.schema.json",
+  "id": "supermemory",
+  "name": "Supermemory",
+  "summary": "Universal memory for agents: add and search memories. One memory for each account.",
+  "shelf": "memory",
+  "maker": "Supermemory",
+  "keywords": [
+    "memory",
+    "remember",
+    "recall",
+    "memories",
+    "knowledge",
+    "long-term"
+  ],
+  "capabilities": [
+    "memory"
+  ],
+  "ways": [
+    {
+      "provider": "official",
+      "remote": {
+        "type": "streamable-http",
+        "url": "https://mcp.supermemory.ai/mcp"
+      },
+      "auth": "oauth"
+    }
+  ]
+}
