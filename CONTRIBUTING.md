@@ -1,6 +1,6 @@
 # Contributing
 
-Anyone can publish skills and profiles. Maintainers add apps and providers.
+Anyone can publish skills and profiles. A pull request that only touches `skills/<your-github-name>/` or `profiles/<your-github-name>/` and passes every check merges itself and is live in the catalog within minutes. No one has to review it. Maintainers add apps and providers.
 
 ## A skill
 

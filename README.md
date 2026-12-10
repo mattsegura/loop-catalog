@@ -31,7 +31,7 @@ By hand:
 3. Run `npm install && npm test`.
 4. Open a pull request.
 
-To list a new app or provider, open an issue. Maintainers add those.
+Skills and profiles in your own folder merge themselves when every check passes, and go live in minutes. To list a new app or provider, open an issue. Maintainers add those.
 
 ## Use the catalog in your own tool
 

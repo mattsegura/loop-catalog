@@ -1,0 +1,72 @@
+name: Auto-merge
+# A pull request that only adds or changes skills/<author>/ or profiles/<author>/ and passes every check merges itself
+# and goes live. The checks are the base branch's own (scripts/pr-gate.mjs, scripts/validate.mjs): the pull request's
+# files are read as data and never run. Anything else (apps, providers, schema, scripts, workflows) waits for a maintainer.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  automerge:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out main (the checks that run)
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check out the pull request (as data, never run)
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: .pr
+          persist-credentials: false
+      - name: Gate
+        id: gate
+        run: |
+          PR_FILES="$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '[.[] | {filename, status, previous_filename}]' | jq -s 'add')" \
+          PR_DIR=.pr node scripts/pr-gate.mjs 2>&1 | tee gate.txt
+          code=${PIPESTATUS[0]}
+          rm -rf .pr
+          if [ "$code" = "3" ]; then echo "eligible=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$code" = "0" ] && echo "eligible=true" >> "$GITHUB_OUTPUT"
+          exit "$code"
+      - name: Validate (base checks, merged result)
+        if: steps.gate.outputs.eligible == 'true'
+        env:
+          CATALOG_AUTHOR: ${{ github.event.pull_request.user.login }}
+          CATALOG_MAINTAINERS: ${{ vars.CATALOG_MAINTAINERS }}
+        run: node scripts/validate.mjs 2>&1 | tee validate.txt; exit ${PIPESTATUS[0]}
+      - name: Merge
+        if: steps.gate.outputs.eligible == 'true'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f sha="$HEAD_SHA" -f merge_method=squash
+      - name: Publish
+        if: steps.gate.outputs.eligible == 'true'
+        run: gh workflow run publish.yml --ref "${{ github.event.repository.default_branch }}"
+      - name: Say it is live
+        if: steps.gate.outputs.eligible == 'true'
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Merged and publishing. It is in the catalog in a few minutes: https://useloop.sh/catalog"
+      - name: Say it waits
+        if: steps.gate.outputs.eligible == 'false'
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$(printf 'This one waits for a maintainer:\n\n```\n%s\n```\nPull requests that only touch skills/<you>/ or profiles/<you>/ merge themselves when every check passes.' "$(cat gate.txt)")"
+      - name: Say what failed
+        if: failure()
+        run: |
+          out="$(cat validate.txt gate.txt 2>/dev/null | grep -E '^error|waits|Error' | head -30)"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$(printf 'A check failed, so this did not merge. Fix these and push again:\n\n```\n%s\n```' "$out")"

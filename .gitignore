@@ -1,3 +1,4 @@
-node_modules/
-dist/
 .DS_Store
+.pr
+dist/
+node_modules/
