@@ -1,6 +1,6 @@
 ---
 name: release-notes
-description: Write release notes from the pull requests merged since the last release. Use when someone asks what shipped, or before tagging a release.
+description: Write release notes from the pull requests merged since the last release. Use when someone asks what shipped, or before tagging a release or posting a changelog.
 license: MIT
 metadata:
   sh.useloop.shelf: code-and-deploys
